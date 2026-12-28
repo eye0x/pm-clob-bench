@@ -1,0 +1,97 @@
+./build/pm_order_selftest
+pm_order_selftest - EIP-712 signing of Polymarket CLOB orders
+signing backend: libsecp256k1 (blinded context)
+[keccak        ] ok
+[abi           ] ok
+[thread        ] ok
+[constants     ] ok
+[addresses     ] ok
+[V2 parity     ] ok
+[layout V1/V3  ] ok
+[signature     ] ok
+[errors        ] ok
+[type 3 7739   ] ok
+[allocations   ] ok
+    ComputeOrderDigest : 0 allocations over 1000, 3716 ns/order
+    SignOrder steady   : 2.0 allocations/order (all in crypto), 30.6 us/order
+ALL OK
+./build/pm_auth_selftest
+pm_auth_selftest - L1/L2 authentication for the Polymarket CLOB
+signing backend: libsecp256k1 (blinded context)
+[base64        ] ok
+[hmac          ] ok
+[clobauth      ] ok
+[auth L1       ] ok
+[auth L2       ] ok
+ALL OK
+./build/pm_clob_selftest
+pm_clob_selftest - REST order gateway for the Polymarket CLOB
+signing backend: libsecp256k1 (blinded context)
+[serialization ] ok
+[dry-run       ] ok
+[PlaceOrder    ] ok
+[PlaceOrders   ] ok
+[CancelOrder   ] ok
+[errors        ] ok
+[curl offline  ] ok
+[header RL     ] ok
+[SDK parity v2 ] ok
+[endpoint v2   ] ok
+[errors v2     ] ok
+[RateMeta bucket] ok
+[type 3 gateway] ok
+[balance update] ok
+[user rewards  ] ok
+[market fees   ] ok
+[timeout thread] ok
+[local curl    ] ok
+ALL OK
+./build/pm_feed_selftest
+[23:58:09.516794] [WS] [pm-market] book invalidated (sequence gap (seq)): new snapshot requested
+[23:58:09.517216] [WS] [pm-market] book invalidated (top differs from the server's best_bid/best_ask): new snapshot requested
+[23:58:09.517245] [WS] [pm-market] book invalidated (sequence gap (seq)): new snapshot requested
+[23:58:09.517255] [WS] [pm-market] book invalidated (epoch changed (publisher restarted)): new snapshot requested
+[23:58:09.517298] [WS] [pm-market] book invalidated (change without seq): new snapshot requested
+[23:58:09.517323] [WS] [pm-market] book invalidated (change without seq): new snapshot requested
+[23:58:09.517358] [WS] [pm-market] book invalidated (sequence gap (seq)): new snapshot requested
+[23:58:09.517369] [WS] [pm-market] book invalidated (epoch changed (publisher restarted)): new snapshot requested
+[23:58:09.517382] [WS] [pm-market] book invalidated (sequence gap (seq)): new snapshot requested
+[23:58:09.517389] [WS] [pm-market] book invalidated (unreadable change): new snapshot requested
+[23:58:09.517396] [WS] [pm-market] book invalidated (book crossed after a change): new snapshot requested
+[23:58:09.517407] [WS] [pm-market] book invalidated (top differs from the server's best_bid/best_ask): new snapshot requested
+[23:58:09.762454] [WS] [pm-market] subscription send failed
+[23:58:09.762500] [WS] [pm-market] subscription send failed
+[23:58:09.762510] [WS] [pm-market] book invalidated (epoch changed (publisher restarted)): new snapshot requested
+[23:58:09.762538] [WS] [pm-market] invalid asset_id: decimal token id required
+[23:58:09.762542] [WS] [pm-market] invalid URL: http://x/
+pm_feed_selftest - feed WebSocket market Polymarket
+[jscan         ] ok
+[snapshot      ] ok
+[price_change  ] ok
+[tick + batch  ] ok
+[last_trade    ] ok
+[wake          ] ok
+[resync        ] ok
+[malformed     ] ok
+    parse: 0 allocations over 1340 frames
+[allocations   ] ok
+    reader: 899943 successful loads, 6 retried (writer too fast)
+[concurrency   ] ok
+[callback      ] ok
+ALL OK
+./build/pm_amounts_selftest
+pm_amounts_selftest - prices, sizes and amounts in micro-units
+[tick table    ] ok
+    360 SDK vectors, 0 mismatches
+    24 cases where the SDK is wrong in floating point (size 0.29/1.15): exact value checked
+[SDK parity    ] ok
+[edge cases    ] ok
+[decimals      ] ok
+[BuildOrder    ] ok
+ALL OK
+./build/pm_secrets_selftest
+[environment   ] ok
+[file          ] ok
+[permissions   ] ok
+[argv          ] ok
+ALL OK

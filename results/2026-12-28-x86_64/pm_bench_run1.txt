@@ -1,0 +1,22 @@
+cpu: Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz
+pm_bench - offline tick-to-trade chain, network excluded (parse -> read -> decide -> sign -> json -> hmac)
+signing backend: libsecp256k1 (blinded context)
+iterations: 105202 measured (+1000 warmup), 3.97 s, 26472 iter/s
+clock: steady_clock, min cost per read 19 ns
+
+stage        p50 us     p90 us     p99 us     max us   alloc/iter
+parse         1.696      1.741      1.807     20.119         0.00
+read          0.131      0.140      0.150      9.368         0.00
+decide        0.058      0.060      0.066     10.676         0.00
+sign         30.392     30.585     39.521    171.697         2.00
+json          2.136      2.190      2.250     17.892         0.00
+hmac          2.401      2.446      2.586     31.777         3.00
+total        36.803     37.037     46.129    179.411         5.00
+
+sanity checks:
+  last OrderResult.ok=1  body=758 bytes  l2.signature=ok
+  feed: 106202 changes applied, parse_errors=0 gaps=0 resyncs=0 top_mismatches=0 duplicates=0, book valid=1
+  chain body == ClobGateway::PlaceOrder body (dry-run): yes
+  final salt 4000106202 <= 2^53-1: yes
+  allocations in the loop: 526010 (5.00/iter; zero in parse/read/decide/json, the rest is inside crypto and auth)
+ALL OK

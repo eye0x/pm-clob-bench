@@ -1,0 +1,9 @@
+mkdir -p build
+g++ -std=c++20 -O3 -march=native -Wall -Wextra -DPM_USE_SECP256K1 -Isrc tests/order_selftest.cpp src/order.cpp src/crypto.cpp -o build/pm_order_selftest -lssl -lcrypto -lsecp256k1 -lpthread
+g++ -std=c++20 -O3 -march=native -Wall -Wextra -DPM_USE_SECP256K1 -Isrc tests/auth_selftest.cpp src/auth.cpp src/base64.cpp src/order.cpp src/crypto.cpp -o build/pm_auth_selftest -lssl -lcrypto -lsecp256k1 -lpthread
+g++ -std=c++20 -O3 -march=native -Wall -Wextra -DPM_USE_SECP256K1 -Isrc tests/clob_selftest.cpp src/clob.cpp src/auth.cpp src/base64.cpp src/order.cpp src/crypto.cpp -o build/pm_clob_selftest -lssl -lcrypto -lsecp256k1 -lpthread -lcurl
+g++ -std=c++20 -O3 -march=native -Wall -Wextra -DPM_USE_SECP256K1 -Isrc tests/feed_selftest.cpp src/feed.cpp src/WsClient.cpp src/JsonScan.cpp -o build/pm_feed_selftest -lssl -lcrypto -lsecp256k1 -lpthread
+g++ -std=c++20 -O3 -march=native -Wall -Wextra -DPM_USE_SECP256K1 -Isrc tests/amounts_selftest.cpp src/amounts.cpp -o build/pm_amounts_selftest
+g++ -std=c++20 -O3 -march=native -Wall -Wextra -Isrc tests/secrets_selftest.cpp src/secrets.cpp -o build/pm_secrets_selftest
+g++ -std=c++20 -O3 -march=native -Wall -Wextra -DPM_USE_SECP256K1 -Isrc bench/bench.cpp src/clob.cpp src/auth.cpp src/base64.cpp src/order.cpp src/feed.cpp src/WsClient.cpp src/JsonScan.cpp src/crypto.cpp -o build/pm_bench -lssl -lcrypto -lsecp256k1 -lpthread -lcurl
+g++ -std=c++20 -O3 -march=native -Wall -Wextra -DPM_USE_SECP256K1 -Isrc parity/parity_sign.cpp src/order.cpp src/crypto.cpp -o build/pm_parity_sign -lssl -lcrypto -lsecp256k1 -lpthread
