@@ -19,6 +19,10 @@
 # "wsorder": order events like the real CLOB: PLACEMENT on the WS BEFORE the
 # REST response to the POST, CANCELLATION 10 ms AFTER the REST response to the DELETE.
 # "rw400": /rewards/user* reject signature_type=3 (400), as per the enum 0..2.
+# "deadman=T" (default 10): dead-man switch, as documented by Polymarket. The first
+# accepted heartbeat arms it; after T s without an accepted one, the next scan
+# (every 5 s) disarms it and cancels every open order. Rejected heartbeats do not
+# count. A later accepted heartbeat arms it again. Paused during "maint".
 # "nopong": the user WS does not answer PING (the subscription is never confirmed).
 # POST /order and DELETE answer with the Poly-RateLimit-* headers (order
 # bucket: 100 -> down by 1 per order; cancel: 200 -> down by 1; cyclic).
@@ -56,6 +60,9 @@ st = {"hb_valid": None, "hb_n": 0, "orders": set(), "placed": 0, "canceled": 0, 
       "detail": {}, "ws_n": 0, "fak": 0, "yes_sold": 0, "no_sold": 0, "col_delta": 0}
 WS = {"loop": None, "conns": set()}
 st["data_orders_n"] = 0
+st["hb_last"] = None   # monotonic time of the last accepted heartbeat (None = dead-man not armed)
+DEADMAN = float(OPTS["deadman"] or 10) if "deadman" in OPTS else 0.0
+DEADMAN_SCAN = 5.0
 M_START, M_LEN = (float(OPTS["maint"].split(":")[0]), float(OPTS["maint"].split(":")[1])) if "maint" in OPTS else (-1.0, 0.0)
 def in_maint():
     t = time.monotonic() - T0
@@ -184,7 +191,7 @@ class H(BaseHTTPRequestHandler):
                 if "hbfail" in OPTS and n >= int(OPTS["hbfail"]):
                     return send(self, 503, {"error": "unavailable"})
                 if got == "" or got == st["hb_valid"]:
-                    st["hb_valid"] = str(uuid.uuid4())
+                    st["hb_valid"] = str(uuid.uuid4()); st["hb_last"] = time.monotonic()
                     return send(self, 200, {"heartbeat_id": st["hb_valid"]})
                 return send(self, 400, {"heartbeat_id": st["hb_valid"] or "", "error_msg": "Invalid Heartbeat ID"})
         if u.path == "/order" and b.get("orderType") == "FAK":
@@ -288,6 +295,23 @@ class H(BaseHTTPRequestHandler):
                 log.write("CANCEL-ALL %d orders\n" % len(ids))
                 return send(self, 200, {"canceled": ids, "not_canceled": {}})
         send(self, 404, {"error": "not found"})
+def deadman_scan():
+    while True:
+        time.sleep(DEADMAN_SCAN)
+        with lock:
+            if st["hb_last"] is None: continue
+            if in_maint(): st["hb_last"] = time.monotonic(); continue
+            idle = time.monotonic() - st["hb_last"]
+            if idle < DEADMAN: continue
+            st["hb_last"] = None
+            gone = list(st["detail"].items())
+            st["orders"].clear(); st["detail"].clear()
+            log.write("DEADMAN no accepted heartbeat for %.1f s: %d orders canceled\n" % (idle, len(gone)))
+        if "wsorder" in OPTS:
+            for oid, d in gone:
+                try: ws_push(order_ev("CANCELLATION", oid, d))
+                except Exception: pass   # the client is usually gone by now
+if DEADMAN > 0: threading.Thread(target=deadman_scan, daemon=True).start()
 threading.Thread(target=ThreadingHTTPServer(("127.0.0.1", HTTP_PORT), H).serve_forever, daemon=True).start()
 def grp_fill():
     # NEX settlement group: one trade id for all makers, one event for
