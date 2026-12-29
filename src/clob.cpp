@@ -386,7 +386,7 @@ bool ParseRateHeaderLine(std::string_view line, RateMeta* m) noexcept {
 }
 
 // ---------------------------------------------------------------------------
-//  Serializzazione
+//  Serialization
 // ---------------------------------------------------------------------------
 bool AppendOrderJson(const Order& o, std::string_view signature_hex, std::string* out,
                      std::string* error) {

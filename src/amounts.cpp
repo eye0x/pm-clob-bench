@@ -142,7 +142,7 @@ bool ComputeAmounts(Leg leg, std::int64_t px_leg_e6, std::int64_t size_e6, const
         *maker_e6 = static_cast<std::int64_t>(coll);   // pays collateral
         *taker_e6 = shares;                             // receives tokens
     } else {
-        *maker_e6 = shares;                             // cede token
+        *maker_e6 = shares;                             // gives tokens
         *taker_e6 = static_cast<std::int64_t>(coll);    // receives collateral
     }
     return true;

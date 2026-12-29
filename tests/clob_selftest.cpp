@@ -289,8 +289,8 @@ void TestSerialization() {
     for (const B& b : bad) {
         pm::Order o = Order1();
         b.mut(o);
-        std::string out = "PREFISSO";
-        Check(!pm::AppendOrderEnvelope(o, sig, kApiKey, {}, &out, &err) && out == "PREFISSO",
+        std::string out = "PREFIX";
+        Check(!pm::AppendOrderEnvelope(o, sig, kApiKey, {}, &out, &err) && out == "PREFIX",
               std::string("serialization accepts: ") + b.what);
     }
     std::string out;
@@ -470,7 +470,7 @@ void TestErrors() {
     pm::ClobResult r = gw.PlaceOrder(Order1(), pm::Exchange::CtfExchange, g_key);
     Check(!r.ok && Contains(r.error, "transport") && Contains(r.error, "28"),
           "transport error: " + r.error);
-    const char* bad_json[] = {"non json", "[]", "{\"success\":true}",
+    const char* bad_json[] = {"not json", "[]", "{\"success\":true}",
                               R"({"success":false,"errorMsg":"invalid signature"})",
                               R"({"success":true,"orderID":"0x1","status":"not live"})",
                               R"({"success":true,"orderID":"0x1","status":"unmatched"})"};
@@ -660,7 +660,7 @@ void TestRateHeaders() {
           "negative Remaining, lower-case name");
     Check(pm::ParseRateHeaderLine("Poly-RateLimit-Reset: 1765900123", &m) && m.reset_s == 1765900123ULL, "Reset");
     Check(pm::ParseRateHeaderLine("Poly-RateLimit-Reset: 1765900124.75", &m) && m.reset_s == 1765900124ULL,
-          "Reset frazionario");
+          "fractional Reset");
     Check(pm::ParseRateHeaderLine("Retry-After: 7", &m) && m.retry_after_s == 7, "Retry-After");
     Check(!pm::ParseRateHeaderLine("Retry-After: Wed, 21 Oct 2026 07:28:00 GMT", &m) && m.retry_after_s == 7,
           "Retry-After in date form: ignored");
@@ -787,7 +787,7 @@ void TestEndpointsV2() {
     ResetEx(200, {std::string(R"({"data":[)") + kOrderJson + R"(],"next_cursor":"MTAw","limit":100,"count":1})",
                   std::string(R"({"data":[)") + kOrderJson + R"(],"next_cursor":"LTE="})"});
     r = gw.GetOpenOrders(kMkt, kTokenId);
-    Check(r.ok && r.orders.size() == 2 && g_ex.calls == 2, "GetOpenOrders paginato: " + r.error);
+    Check(r.ok && r.orders.size() == 2 && g_ex.calls == 2, "GetOpenOrders paginated: " + r.error);
     Check(g_ex.urls.size() == 2 && Contains(g_ex.urls[1], "next_cursor=MTAw") &&
               Contains(g_ex.urls[0], "next_cursor=MA%3D%3D"),
           "GetOpenOrders: second page cursor");
@@ -920,7 +920,7 @@ void TestErrorsV2() {
             Check(r.rl.valid && r.rl.remaining == 41.5 && (e.status != 429 || r.rl.retry_after_s == 3),
                   std::string(c.name) + ": RateMeta lost on HTTP " + std::to_string(e.status));
         }
-        ResetEx(200, {"{non json"});
+        ResetEx(200, {"{not json"});
         pm::ClobResult r = c.fn(gw);
         Check(!r.ok && !r.error.empty(), std::string(c.name) + ": malformed JSON accepted");
         ResetEx(200, {}, 28);
@@ -1246,7 +1246,7 @@ void TestCurlLocal() {
     int rc = pm::CurlTransportEx(srv.Url("/rl-ok"), "GET", "", {}, &out, &st, &m);
     Check(rc == 0 && st == 200 && m.valid && m.remaining == 12.5 && m.reset_s == 1765900123ULL &&
               std::string(m.tier) == "gold" && !m.warning && m.retry_after_s == 0,
-          "CurlTransportEx: meta da 200 (rc=" + std::to_string(rc) + ")");
+          "CurlTransportEx: meta from a 200 (rc=" + std::to_string(rc) + ")");
     rc = pm::CurlTransportEx(srv.Url("/rl-429"), "POST", "{}", {}, &out, &st, &m);
     Check(rc == 0 && st == 429 && m.valid && m.retry_after_s == 7 && m.remaining == 0 && m.reset_s == 1765900130ULL &&
               out == R"({"error":"Too Many Requests"})",
@@ -1421,7 +1421,7 @@ void TestRewardsEndpoints() {
                       kMkt + R"(","asset_address":"0xC011","maker_address":"0x1111","earnings":0.237519,"asset_rate":1}]})",
                   R"({"limit":100,"count":1,"next_cursor":"LTE=","data":[{"date":"2026-12-24T00:00:00Z","condition_id":"0xother","earnings":"0.5"}]})"});
     pm::ClobResult r = gw.GetRewardEarnings("2026-12-24", kWallet);
-    Check(r.ok && r.earnings.size() == 2 && g_ex.calls == 2, "GetRewardEarnings paginato: " + r.error);
+    Check(r.ok && r.earnings.size() == 2 && g_ex.calls == 2, "GetRewardEarnings paginated: " + r.error);
     if (r.earnings.size() == 2)
         Check(r.earnings[0].condition_id == kMkt && r.earnings[0].earnings == 0.237519 && r.earnings[0].has_rate &&
                   r.earnings[0].asset_rate == 1 && r.earnings[1].earnings == 0.5 && !r.earnings[1].has_rate,

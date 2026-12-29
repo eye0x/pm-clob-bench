@@ -40,7 +40,7 @@ public:
         seq_.store(s + 1, std::memory_order_relaxed);            // odd
         std::atomic_thread_fence(std::memory_order_release);
         for (std::size_t i = 0; i < kWords; ++i) w_[i].store(src[i], std::memory_order_relaxed);
-        seq_.store(s + 2, std::memory_order_release);            // pari
+        seq_.store(s + 2, std::memory_order_release);            // even
     }
 
     // Reader: never blocks, retries if it catches a write in progress. false if

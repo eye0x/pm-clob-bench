@@ -16,12 +16,14 @@ mkdir -p "$OUT"
   echo "date_utc: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
   echo "kernel:   $(uname -sr)"
   echo "cpu_pin:  $CPU"
-  echo "commit:   $(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
+  echo "commit:   $(git describe --always --dirty --abbrev=7 2>/dev/null || echo unknown)"
 } > "$OUT/env.txt"
 
 g++ --version | head -1                       > "$OUT/compiler.txt"
 pkg-config --modversion libsecp256k1 2>/dev/null | sed 's/^/libsecp256k1 /' >> "$OUT/compiler.txt" || true
 openssl version                              >> "$OUT/compiler.txt"
+python3 --version                            >> "$OUT/compiler.txt" 2>&1 || true
+python3 -c "from importlib.metadata import version as v; print('py-clob-client-v2', v('py-clob-client-v2')); print('polymarket-client', v('polymarket-client')); print('eth-account', v('eth-account'))" >> "$OUT/compiler.txt" 2>/dev/null || echo "official SDKs: not installed" >> "$OUT/compiler.txt"
 lscpu                                         > "$OUT/lscpu.txt"
 
 make clean >/dev/null

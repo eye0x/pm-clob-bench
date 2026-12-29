@@ -623,7 +623,7 @@ void TestBuildOrder() {
                        1000 + i, 1713398400000ULL + i, &o, nullptr);
     }
     const std::size_t allocs = g_allocs.load() - before;
-    Check(allocs == 0, "ComputeAmounts/BuildOrder allocano a regime");
+    Check(allocs == 0, "ComputeAmounts/BuildOrder allocate in steady state");
     Check(sink > 0, "sink");
     Section("BuildOrder", f0);
 }

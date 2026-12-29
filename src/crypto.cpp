@@ -271,7 +271,7 @@ Signature SignDigestOpenSSL(const std::uint8_t key[32], const Hash256& digest) {
         BN_mod(e.get(), h.get(), order.get(), ctx.get());
     }
 
-    // --- RFC 6979: k deterministico ---------------------------------------
+    // --- RFC 6979: deterministic k ---------------------------------------
     std::uint8_t x_oct[32], h1_oct[32];
     BnToFixed32(priv.get(), x_oct);
     BnToFixed32(e.get(), h1_oct);

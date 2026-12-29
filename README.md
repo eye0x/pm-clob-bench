@@ -10,14 +10,14 @@ Measured offline on an AWS c6i.large (2 vCPUs) with libsecp256k1.
 
 | Stage | p50 (µs), median of 3 runs | Heap allocations |
 |---|---|---|
-| Parse market frame | 1.696 | 0 |
-| Read book | 0.115 | 0 |
-| Decide (toy, see below) | 0.070 | 0 |
-| Sign (EIP-712 digest + secp256k1) | 30.420 | 2 |
-| Serialize order body (JSON) | 2.016 | 0 |
-| L2 headers (HMAC) | 2.409 | 3 |
+| Parse market frame | 1.699 | 0 |
+| Read book | 0.125 | 0 |
+| Decide (toy, see below) | 0.063 | 0 |
+| Sign (EIP-712 digest + secp256k1) | 30.403 | 2 |
+| Serialize order body (JSON) | 2.067 | 0 |
+| L2 headers (HMAC) | 2.401 | 3 |
 
-The signature takes 83% of the total. Across repeated runs, total p50 stayed between 36.6 and 36.8 µs.
+The signature takes 83% of the total. Across repeated runs, total p50 stayed between 36.7 and 36.8 µs.
 
 **The decision stage in this repository is a toy.** In the private engine it takes 0.13 µs at p50, about 0.4% of the total, so the numbers stay comparable.
 
@@ -34,12 +34,16 @@ For scale, the private engine saw a live order round trip of 33-40 ms from AWS D
 
 ```bash
 # Debian/Ubuntu
-sudo apt install build-essential pkg-config libsecp256k1-dev libcurl4-openssl-dev libssl-dev
+sudo apt update
+sudo apt install build-essential pkg-config libsecp256k1-dev libcurl4-openssl-dev libssl-dev nlohmann-json3-dev
 
 make all
 make test                      # selftests of the published modules
 taskset -c 1 ./build/pm_bench  # pinned to one core
 
+# signing parity against the official SDKs
+sudo apt install python3-venv
+python3 -m venv .venv && . .venv/bin/activate
 pip install py-clob-client-v2==1.2.3 polymarket-client==0.24.0
 make parity                    # byte-for-byte signing check against the official SDKs
 ```

@@ -43,7 +43,7 @@ typedef struct ssl_ctx_st SSL_CTX;
 
 namespace polymarket::ws {
 
-std::uint64_t WallMicros() noexcept;     // system_clock in microsecondi (vDSO)
+std::uint64_t WallMicros() noexcept;     // system_clock in microseconds (vDSO)
 std::uint64_t MonoMicros() noexcept;     // steady_clock: durations only
 // Line on stderr with a local timestamp in the same format as the rest of
 // the log ([HH:MM:SS.uuuuuu]), written with a single fprintf so it does not

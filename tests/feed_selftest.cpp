@@ -134,7 +134,7 @@ void TestSnapshot() {
     Check(b.valid, "snapshot: valid");
     Check(b.bid_levels == 3 && b.ask_levels == 3, "snapshot: 3 levels per side");
     Check(b.bids[0].price == 0.50 && b.bids[1].price == 0.49 && b.bids[2].price == 0.48,
-          "snapshot: bid riordinati decrescenti");
+          "snapshot: bids re-sorted descending");
     Check(b.asks[0].price == 0.52 && b.asks[1].price == 0.53 && b.asks[2].price == 0.54,
           "snapshot: asks sorted ascending");
     Check(b.bid == 0.50 && b.bid_size == 15 && b.ask == 0.52 && b.ask_size == 25, "snapshot: top");
@@ -231,7 +231,7 @@ void TestPriceChange() {
                 R"(","changes":[{"price":"0.51","size":"3","side":"BUY"},{"price":"0.52","size":"0","side":"SELL"}],)"
                 R"("timestamp":"5","hash":"aa"})");
     b = Load(g);
-    Check(b.valid && b.bid == 0.51 && b.ask == 0.53 && Ordered(b), "schema legacy changes");
+    Check(b.valid && b.bid == 0.51 && b.ask == 0.53 && Ordered(b), "legacy schema changes");
     Section("price_change", f0);
 }
 

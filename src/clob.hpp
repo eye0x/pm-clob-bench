@@ -97,7 +97,7 @@ int CurlTransportEx(const std::string& url, const std::string& method, const std
                     long* out_status, RateMeta* meta);
 
 // ---------------------------------------------------------------------------
-//  Serializzazione
+//  Serialization
 // ---------------------------------------------------------------------------
 inline constexpr char kPathPostOrder[] = "/order";
 inline constexpr char kPathPostOrders[] = "/orders";
