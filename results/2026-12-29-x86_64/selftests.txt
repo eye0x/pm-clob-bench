@@ -12,8 +12,8 @@ signing backend: libsecp256k1 (blinded context)
 [errors        ] ok
 [type 3 7739   ] ok
 [allocations   ] ok
-    ComputeOrderDigest : 0 allocations over 1000, 3716 ns/order
-    SignOrder steady   : 2.0 allocations/order (all in crypto), 30.6 us/order
+    ComputeOrderDigest : 0 allocations over 1000, 4052 ns/order
+    SignOrder steady   : 2.0 allocations/order (all in crypto), 30.7 us/order
 ALL OK
 ./build/pm_auth_selftest
 pm_auth_selftest - L1/L2 authentication for the Polymarket CLOB
@@ -47,23 +47,23 @@ signing backend: libsecp256k1 (blinded context)
 [local curl    ] ok
 ALL OK
 ./build/pm_feed_selftest
-[23:58:09.516794] [WS] [pm-market] book invalidated (sequence gap (seq)): new snapshot requested
-[23:58:09.517216] [WS] [pm-market] book invalidated (top differs from the server's best_bid/best_ask): new snapshot requested
-[23:58:09.517245] [WS] [pm-market] book invalidated (sequence gap (seq)): new snapshot requested
-[23:58:09.517255] [WS] [pm-market] book invalidated (epoch changed (publisher restarted)): new snapshot requested
-[23:58:09.517298] [WS] [pm-market] book invalidated (change without seq): new snapshot requested
-[23:58:09.517323] [WS] [pm-market] book invalidated (change without seq): new snapshot requested
-[23:58:09.517358] [WS] [pm-market] book invalidated (sequence gap (seq)): new snapshot requested
-[23:58:09.517369] [WS] [pm-market] book invalidated (epoch changed (publisher restarted)): new snapshot requested
-[23:58:09.517382] [WS] [pm-market] book invalidated (sequence gap (seq)): new snapshot requested
-[23:58:09.517389] [WS] [pm-market] book invalidated (unreadable change): new snapshot requested
-[23:58:09.517396] [WS] [pm-market] book invalidated (book crossed after a change): new snapshot requested
-[23:58:09.517407] [WS] [pm-market] book invalidated (top differs from the server's best_bid/best_ask): new snapshot requested
-[23:58:09.762454] [WS] [pm-market] subscription send failed
-[23:58:09.762500] [WS] [pm-market] subscription send failed
-[23:58:09.762510] [WS] [pm-market] book invalidated (epoch changed (publisher restarted)): new snapshot requested
-[23:58:09.762538] [WS] [pm-market] invalid asset_id: decimal token id required
-[23:58:09.762542] [WS] [pm-market] invalid URL: http://x/
+[00:59:33.397240] [WS] [pm-market] book invalidated (sequence gap (seq)): new snapshot requested
+[00:59:33.397673] [WS] [pm-market] book invalidated (top differs from the server's best_bid/best_ask): new snapshot requested
+[00:59:33.397702] [WS] [pm-market] book invalidated (sequence gap (seq)): new snapshot requested
+[00:59:33.397712] [WS] [pm-market] book invalidated (epoch changed (publisher restarted)): new snapshot requested
+[00:59:33.397736] [WS] [pm-market] book invalidated (change without seq): new snapshot requested
+[00:59:33.397744] [WS] [pm-market] book invalidated (change without seq): new snapshot requested
+[00:59:33.397760] [WS] [pm-market] book invalidated (sequence gap (seq)): new snapshot requested
+[00:59:33.397770] [WS] [pm-market] book invalidated (epoch changed (publisher restarted)): new snapshot requested
+[00:59:33.397785] [WS] [pm-market] book invalidated (sequence gap (seq)): new snapshot requested
+[00:59:33.397794] [WS] [pm-market] book invalidated (unreadable change): new snapshot requested
+[00:59:33.397800] [WS] [pm-market] book invalidated (book crossed after a change): new snapshot requested
+[00:59:33.397810] [WS] [pm-market] book invalidated (top differs from the server's best_bid/best_ask): new snapshot requested
+[00:59:33.643057] [WS] [pm-market] subscription send failed
+[00:59:33.643102] [WS] [pm-market] subscription send failed
+[00:59:33.643112] [WS] [pm-market] book invalidated (epoch changed (publisher restarted)): new snapshot requested
+[00:59:33.643136] [WS] [pm-market] invalid asset_id: decimal token id required
+[00:59:33.643139] [WS] [pm-market] invalid URL: http://x/
 pm_feed_selftest - feed WebSocket market Polymarket
 [jscan         ] ok
 [snapshot      ] ok
@@ -75,7 +75,7 @@ pm_feed_selftest - feed WebSocket market Polymarket
 [malformed     ] ok
     parse: 0 allocations over 1340 frames
 [allocations   ] ok
-    reader: 899943 successful loads, 6 retried (writer too fast)
+    reader: 894452 successful loads, 7 retried (writer too fast)
 [concurrency   ] ok
 [callback      ] ok
 ALL OK

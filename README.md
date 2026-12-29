@@ -10,14 +10,14 @@ Measured offline on an AWS c6i.large (2 vCPUs) with libsecp256k1.
 
 | Stage | p50 (µs), median of 3 runs | Heap allocations |
 |---|---|---|
-| Parse market frame | 1.699 | 0 |
-| Read book | 0.125 | 0 |
-| Decide (toy, see below) | 0.063 | 0 |
-| Sign (EIP-712 digest + secp256k1) | 30.403 | 2 |
+| Parse market frame | 1.690 | 0 |
+| Read book | 0.115 | 0 |
+| Decide (toy, see below) | 0.062 | 0 |
+| Sign (EIP-712 digest + secp256k1) | 30.400 | 2 |
 | Serialize order body (JSON) | 2.067 | 0 |
-| L2 headers (HMAC) | 2.401 | 3 |
+| L2 headers (HMAC) | 2.374 | 3 |
 
-The signature takes 83% of the total. Across repeated runs, total p50 stayed between 36.7 and 36.8 µs.
+The signature takes 83% of the total. Across repeated runs, total p50 stayed between 36.6 and 36.8 µs.
 
 **The decision stage in this repository is a toy.** In the private engine it takes 0.13 µs at p50, about 0.4% of the total, so the numbers stay comparable.
 

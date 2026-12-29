@@ -1,3 +1,7 @@
 g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
 libsecp256k1 0.7.0
 OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+Python 3.14.4
+py-clob-client-v2 1.2.3
+polymarket-client 0.24.0
+eth-account 0.13.7
